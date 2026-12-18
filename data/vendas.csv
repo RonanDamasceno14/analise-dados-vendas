@@ -1,0 +1,16 @@
+id,data,categoria,produto,quantidade,preco_unitario_centavos
+1,2026-01-05,Acessórios,Mouse,3,5900
+2,2026-01-09,Computação,Teclado,2,12900
+3,2026-01-13,Acessórios,Cabo USB,5,1900
+4,2026-01-19,Áudio,Fone,2,8900
+5,2026-01-25,Computação,SSD,1,25900
+6,2026-02-02,Acessórios,Mouse,4,5900
+7,2026-02-07,Computação,Teclado,3,12900
+8,2026-02-11,Áudio,Fone,3,8900
+9,2026-02-17,Acessórios,Cabo USB,8,1900
+10,2026-02-23,Computação,SSD,2,25900
+11,2026-03-03,Áudio,Fone,5,8900
+12,2026-03-08,Acessórios,Mouse,6,5900
+13,2026-03-12,Computação,Teclado,4,12900
+14,2026-03-18,Acessórios,Cabo USB,10,1900
+15,2026-03-25,Computação,SSD,3,25900
