@@ -15,6 +15,9 @@ def carregar_vendas(caminho):
         raise ValueError("Colunas inválidas.")
     if dados.empty or dados.isna().any().any():
         raise ValueError("A base deve conter registros completos.")
+    for coluna in ("categoria", "produto"):
+        if dados[coluna].str.strip().eq("").any():
+            raise ValueError(f"{coluna}: não pode conter apenas espaços.")
     for coluna in ("id", "quantidade", "preco_unitario_centavos"):
         if not dados[coluna].str.fullmatch(r"[0-9]+").all():
             raise ValueError(f"{coluna}: esperado número inteiro não negativo.")
