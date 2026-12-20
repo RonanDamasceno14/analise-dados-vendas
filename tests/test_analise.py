@@ -1,3 +1,4 @@
+import csv
 import tempfile
 import unittest
 from pathlib import Path
@@ -42,6 +43,22 @@ class TestAnalise(unittest.TestCase):
             arquivo.write_text(BASE.read_text(encoding="utf-8").replace(",3,5900", ",-3,5900"), encoding="utf-8")
             with self.assertRaises(ValueError):
                 carregar_vendas(arquivo)
+
+    def test_textos_em_branco_rejeitados(self):
+        colunas = ["id", "data", "categoria", "produto", "quantidade", "preco_unitario_centavos"]
+        for coluna in ("categoria", "produto"):
+            for valor in (" ", "\t", "\u00a0"):
+                with self.subTest(coluna=coluna, valor=valor):
+                    with tempfile.TemporaryDirectory() as pasta:
+                        arquivo = Path(pasta) / "vendas.csv"
+                        registro = dict(zip(colunas, ["1", "2026-01-05", "Acessórios", "Cabo USB", "1", "1900"]))
+                        registro[coluna] = valor
+                        with arquivo.open("w", encoding="utf-8", newline="") as destino:
+                            writer = csv.DictWriter(destino, fieldnames=colunas)
+                            writer.writeheader()
+                            writer.writerow(registro)
+                        with self.assertRaisesRegex(ValueError, coluna):
+                            carregar_vendas(arquivo)
 
     def test_relatorio_reproduzivel(self):
         with tempfile.TemporaryDirectory() as pasta:
